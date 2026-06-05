@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>امتحان تجريبي - معلومات شخصية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-container">
+        <div class="header-title">
+            <h2>📘 امتحان تجريبي في مادة اللغة الإنجليزية</h2>
+            <p>بواسطة الطالب <strong>أحمد عبد السلام مرعي</strong></p>
+        </div>
+
+        <div class="info-card">
+            <h3>✏️ أدخل بياناتك لبدء الامتحان</h3>
+            <div class="input-group">
+                <label>👤 الاسم الكامل</label>
+                <input type="text" id="studentName" placeholder="مثال: خالد محمد" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>🏙️ اسم المدينة</label>
+                <input type="text" id="cityName" placeholder="مثال: طرابلس">
+            </div>
+            <div class="input-group">
+                <label>📌 الصفة / الدور</label>
+                <select id="roleSelect">
+                    <option value="طالب">طالب</option>
+                    <option value="معلم">معلم</option>
+                    <option value="ولي أمر">ولي أمر</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" id="startExamBtn">▶ ابدأ الامتحان</button>
+            <div id="warningMsg" class="warning"></div>
+        </div>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('startExamBtn');
+        const warningMsg = document.getElementById('warningMsg');
+
+        startBtn.addEventListener('click', () => {
+            const name = document.getElementById('studentName').value.trim();
+            const city = document.getElementById('cityName').value.trim();
+            const role = document.getElementById('roleSelect').value;
+
+            if (!name || !city) {
+                warningMsg.innerText = '❌ الرجاء إدخال الاسم واسم المدينة قبل بدء الامتحان.';
+                return;
+            }
+
+            // تخزين بيانات المستخدم في localStorage
+            localStorage.setItem('studentName', name);
+            localStorage.setItem('studentCity', city);
+            localStorage.setItem('studentRole', role);
+
+            // الانتقال إلى صفحة الامتحان
+            window.location.href = 'exam.html';
+        });
+    </script>
+</body>
+</html>

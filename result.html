@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>نتيجة الامتحان التجريبي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-container">
+        <div class="header-title">
+            <h2>📘 نتيجة الامتحان التجريبي في اللغة الإنجليزية</h2>
+            <p>الطالب: <span id="resultName"></span> | المدينة: <span id="resultCity"></span> | الدور: <span id="resultRole"></span></p>
+        </div>
+
+        <div id="resultDisplay" class="result-area"></div>
+
+        <div class="btn-group" style="justify-content: center;">
+            <button class="btn btn-secondary" id="restartBtn">🔄 بدء امتحان جديد</button>
+        </div>
+    </div>
+
+    <script>
+        // نفس قاعدة الأسئلة (لا بد من تكرارها هنا لحساب النتيجة)
+        const QUESTIONS_DATA = [];
+
+        // True/False
+        const tfQuestions = [
+            { text: "I need wheelchair to see clearly when I am reading.", correct: "false" },
+            { text: "Lina Fakroun was born in Tripoli.", correct: "true" },
+            { text: "Quite makes an adjective less strong.", correct: "true" },
+            { text: "I like an ice-cream.", correct: "false" },
+            { text: "Cows are bigger than goats.", correct: "true" },
+            { text: "A doctor is someone who helps sick people and usually works in a hospital or surgery.", correct: "true" },
+            { text: "When it is 3:20, we say; twenty three.", correct: "false" },
+            { text: "How about to go to the park?", correct: "false" },
+            { text: "How did you hear the news?", correct: "true" },
+            { text: "Hedgehogs can be eaten by foxes.", correct: "true" },
+            { text: "Adverbs of manner tell us when something happens.", correct: "false" },
+            { text: "A mountain bike doesn't have gears.", correct: "false" }
+        ];
+        for (let i=0; i<tfQuestions.length; i++) {
+            QUESTIONS_DATA.push({
+                id: i+1,
+                text: tfQuestions[i].text,
+                type: "tf",
+                options: ["True", "False"],
+                correct: tfQuestions[i].correct
+            });
+        }
+
+        const mcqList = [ /* نفس الأسئلة السابقة اختصاراً - سأكتبها مختصرة هنا مع الحفاظ على البيانات */ 
+            { text: "-------- use \"a, an, or the\" before the names of school subjects.", options: ["A) Don't", "B) Do", "C) Can", "D) you should"], correct: "A" },
+            { text: "The comparative of \"simple and clever can be used with\"; --------", options: ["A) less", "B) more", "C) er", "D) er or more/less"], correct: "D" },
+            { text: "What -------- if people continue to grow taller?", options: ["A) would happen", "B) happen", "C) will happen", "D) was happen"], correct: "C" },
+            { text: "There -------- an information desk.", options: ["A) aren't", "B) were", "C) are", "D) is"], correct: "D" },
+            { text: "The students all performed well.", options: ["A) future simple", "B) past continuous", "C) past simple", "D) present simple"], correct: "C" },
+            { text: "The nationality of Spain is --------.", options: ["A) spaini", "B) spanian", "C) spanish", "D) spainese"], correct: "C" },
+            { text: "Dr. Wadea was inspired by his father's success so he decided to be a --------.", options: ["A) pilot", "B) teacher", "C) doctor", "D) painter"], correct: "C" },
+            { text: "I'd rather -------- to the beach and play football.", options: ["A) went", "B) to go", "C) going", "D) go"], correct: "D" },
+            { text: "I ............. him an hour ago", options: ["A) sea", "B) seen", "C) saw", "D) see"], correct: "C" },
+            { text: "If someone is unable to walk easily, they may need a ............. .", options: ["A) spectacles", "B) chair", "C) a bike", "D) wheelchair"], correct: "D" },
+            { text: "Titanic was released in .............", options: ["A) 1987", "B) 1979", "C) 1922", "D) 1997"], correct: "D" },
+            { text: "Dr. Wadea studied medicine at the university of ............. .", options: ["A) Toronto", "B) Canada", "C) Tripoli", "D) Tunisia"], correct: "A" },
+            { text: "What character ............. you play.", options: ["A) does", "B) do", "C) are", "D) have"], correct: "B" },
+            { text: "The opposite of ugly.", options: ["A) beautiful", "B) old", "C) new", "D) boring"], correct: "A" },
+            { text: "Why not ............. ?", options: ["A) going", "B) to go", "C) go", "D) goes"], correct: "C" },
+            { text: "Do you like ............. .", options: ["A) movies", "B) swim", "C) moves", "D) move"], correct: "A" },
+            { text: "Can I have -------- apple?", options: ["A) a", "B) an", "C) No article", "D) both (A) and (B)"], correct: "B" },
+            { text: "There are -------- famous protected nature reserves in Libya.", options: ["A) three", "B) ten", "C) five", "D) two"], correct: "C" },
+            { text: "I don't mind spiders --------.", options: ["A) So am I", "B) So do I", "C) Neither do I", "D) Neither am I"], correct: "C" },
+            { text: "Win --------.", options: ["A) a game", "B) shopping", "C) fishing", "D) a picnic"], correct: "A" },
+            { text: "The titanic ship became famous because it was thought to be --------.", options: ["A) unsinkable", "B) very huge", "C) new", "D) sinkable"], correct: "A" },
+            { text: "A -------- is a young deer.", options: ["A) fawn", "B) cat", "C) mouse", "D) goat"], correct: "A" },
+            { text: "-------- you happy with your work now?", options: ["A) Are", "B) Did", "C) were", "D) Do"], correct: "A" },
+            { text: "He is very sporty and really good at --------.", options: ["A) maths", "B) volleyball", "C) talktive", "D) English"], correct: "B" },
+            { text: "A -------- is someone who flies a plane.", options: ["A) policeman", "B) pilot", "C) teacher", "D) waiter"], correct: "B" },
+            { text: "What were you --------?", options: ["A) doing", "B) do", "C) did", "D) does"], correct: "A" },
+            { text: "Libya's main product is --------.", options: ["A) sugar", "B) gum", "C) oil", "D) cotton"], correct: "C" },
+            { text: "People who live in Africa usually travel by --------.", options: ["A) underground", "B) bicycles", "C) bus", "D) rickshaw"], correct: "C" },
+            { text: "-------- means funny pictures.", options: ["A) arts", "B) cartoons", "C) television", "D) fashion"], correct: "B" },
+            { text: "-------- ; giraffe, lion, fox, elephant.", options: ["A) Birds", "B) Farm animals", "C) Habitats", "D) Wild animals"], correct: "D" },
+            { text: "-------- will the Art activities start?", options: ["A) who", "B) What", "C) When", "D) Where"], correct: "C" },
+            { text: "The party -------- at 10 a.m.", options: ["A) start", "B) are start", "C) to start", "D) starts"], correct: "D" },
+            { text: "The Panther 3.0D looks very expensive , but it is actually quite .............", options: ["A) fantastic", "B) beautiful", "C) ugly", "D) cheap"], correct: "D" },
+            { text: "Use the passive when the action is -------- than who did it.", options: ["A) important", "B) importanter", "C) less important", "D) more important"], correct: "C" },
+            { text: "Dr. Lina Fakroun -------- a famous dentist.", options: ["A) became", "B) becomed", "C) become", "D) becoming"], correct: "A" },
+            { text: "Swimming- --------", options: ["A) roof", "B) car", "C) pool", "D) bin"], correct: "C" },
+            { text: "Several species of birds can --------.", options: ["A) see", "B) be seen", "C) be saw", "D) be seen"], correct: "B" },
+            { text: "Cars have -------- so you can be safe in a crash.", options: ["A) CD", "B) sunroofs", "C) GPS", "D) airbags"], correct: "D" },
+            { text: "Leptis Magna is an -------- city.", options: ["A) not old", "B) new", "C) modern", "D) ancient"], correct: "D" },
+            { text: "Many people -------- when Tyson arrived at 10 a.m.", options: ["A) wait", "B) were waiting", "C) is waiting", "D) waited"], correct: "B" },
+            { text: "Traditional -------- are used as transport.", options: ["A) books", "B) boats", "C) cars", "D) planes"], correct: "B" },
+            { text: "Dr. Lina participated in workshops --------.", options: ["A) on using lasers in dentistry", "B) about toothbrushes", "C) about dental clinic", "D) about old-fashioned equipment"], correct: "A" },
+            { text: "Robinson Crusoe is the only -------- of a shipwreck.", options: ["A) survivor", "B) swimmer", "C) fisher", "D) player"], correct: "A" },
+            { text: "I -------- to the cinema yesterday.", options: ["A) goes", "B) want", "C) went", "D) go"], correct: "C" }
+        ];
+        for (let i=0; i<mcqList.length; i++) {
+            QUESTIONS_DATA.push({
+                id: 13+i,
+                text: mcqList[i].text,
+                type: "mcq",
+                options: mcqList[i].options,
+                correct: mcqList[i].correct
+            });
+        }
+
+        // استرداد بيانات المستخدم والإجابات
+        const studentName = localStorage.getItem('studentName') || 'غير معروف';
+        const studentCity = localStorage.getItem('studentCity') || 'غير معروف';
+        const studentRole = localStorage.getItem('studentRole') || 'طالب';
+        const examAnswersRaw = localStorage.getItem('examAnswers');
+        const answers = examAnswersRaw ? JSON.parse(examAnswersRaw) : {};
+
+        document.getElementById('resultName').innerText = studentName;
+        document.getElementById('resultCity').innerText = studentCity;
+        document.getElementById('resultRole').innerText = studentRole;
+
+        // حساب النتيجة والأخطاء
+        let score = 0;
+        const mistakes = [];
+
+        for (let q of QUESTIONS_DATA) {
+            const userAnswer = answers[q.id];
+            let isCorrect = false;
+            let correctDisplay = "";
+            let userDisplay = userAnswer || "لم يُجب";
+
+            if (q.type === 'tf') {
+                correctDisplay = (q.correct === 'true') ? 'True' : 'False';
+                if (userAnswer && userAnswer.toLowerCase() === q.correct) isCorrect = true;
+                if (userAnswer) userDisplay = (userAnswer === 'true') ? 'True' : 'False';
+            } else {
+                // MCQ
+                const correctLetter = q.correct;
+                const correctOptionText = q.options.find(opt => opt.startsWith(correctLetter)) || correctLetter;
+                correctDisplay = correctOptionText;
+                if (userAnswer && userAnswer === correctLetter) isCorrect = true;
+                if (userAnswer) {
+                    const userOptionText = q.options.find(opt => opt.startsWith(userAnswer)) || userAnswer;
+                    userDisplay = userOptionText;
+                }
+            }
+            if (isCorrect) score++;
+            else {
+                mistakes.push({
+                    num: q.id,
+                    text: q.text,
+                    user: userDisplay,
+                    correct: correctDisplay
+                });
+            }
+        }
+
+        const total = QUESTIONS_DATA.length;
+        const percentage = ((score/total)*100).toFixed(1);
+        const resultDiv = document.getElementById('resultDisplay');
+        let html = `<div class="score-badge">🎯 درجتك: ${score} / ${total} (${percentage}%)</div>`;
+        html += `<h3>📋 الأخطاء والإجابات الصحيحة:</h3>`;
+        if (mistakes.length === 0) {
+            html += `<div class="perfect">🌟 ممتاز! لم ترتكب أي خطأ. إجاباتك كلها صحيحة. 🌟</div>`;
+        } else {
+            mistakes.forEach(err => {
+                html += `<div class="error-item">
+                            <strong>❌ السؤال ${err.num}:</strong> ${err.text}<br>
+                            <span style="color:#b91c1c;">➜ إجابتك: ${err.user}</span><br>
+                            <span style="color:#15803d;">✅ الإجابة الصحيحة: ${err.correct}</span>
+                         </div>`;
+            });
+        }
+        resultDiv.innerHTML = html;
+
+        document.getElementById('restartBtn').addEventListener('click', () => {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
